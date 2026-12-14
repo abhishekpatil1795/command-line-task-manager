@@ -23,7 +23,21 @@ By default data is saved to `tasks.json`. Use `--data-file` to select another fi
 python task_manager.py --data-file demo.json add "Try the app"
 ```
 
-Run the test suite with:
+## Review outstanding tasks
+
+Use the same data file on every command. List unfinished tasks first, then
+replace `1` with the ID of a task whose deadline you want to remove.
+
+```text
+python task_manager.py --data-file demo.json list --active-only
+python task_manager.py --data-file demo.json update 1 --clear-due
+python task_manager.py --data-file demo.json show 1
+```
+
+Clearing a deadline leaves the task active. Use `complete` to remove it from
+the active view while keeping it in the full list.
+
+## Tests
 
 ```text
 python -m unittest discover -v
